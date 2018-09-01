@@ -1,0 +1,16 @@
+Notes
+=====
+
+Differences with Ryu-Faucet
+---------------------------
+
+1. Ryu relies on the netaddr module to parse MAC addresses. netaddr supports a few more MAC address formats than
+zof. The following MAC address formats are not supported::
+
+  hh-hh-hh-hh-hh-hh
+  hhhh:hhhh:hhhh
+  hhhhhh:hhhhhh
+
+Some code in Faucet expects to see ':' delimited MAC addresses. It may make sense for the config file to translate these forms into canonical unix MAC address format.
+
+
